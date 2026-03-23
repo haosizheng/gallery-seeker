@@ -28,7 +28,7 @@ export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
           onClick={() => setMode('museum')}
           disabled={isLoading}
         >
-          🏛️ Museums
+          Museums
         </button>
         <button 
           type="button"
@@ -36,7 +36,7 @@ export default function SearchBar({ onSearch, isLoading }: SearchBarProps) {
           onClick={() => setMode('web')}
           disabled={isLoading}
         >
-          🌐 Web Search
+          Web Search
         </button>
       </div>
       <form onSubmit={handleSubmit} className={styles.form}>

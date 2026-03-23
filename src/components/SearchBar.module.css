@@ -6,10 +6,9 @@
 
 .modeToggle {
   display: flex;
-  background: var(--bg-tertiary);
-  padding: 4px;
-  border-radius: 12px;
-  margin-bottom: 16px;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 32px;
   width: fit-content;
   margin-left: auto;
   margin-right: auto;
@@ -19,13 +18,14 @@
 .toggleBtn {
   background: transparent;
   border: none;
-  padding: 8px 16px;
-  border-radius: 8px;
-  color: var(--text-secondary);
-  font-weight: 600;
+  padding: 10px 24px;
+  color: var(--text-muted);
+  font-weight: 500;
   cursor: pointer;
   transition: var(--transition-fast);
-  font-size: 0.9rem;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -36,25 +36,19 @@
 }
 
 .toggleBtn.active {
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  box-shadow: var(--shadow-sm);
+  background: var(--accent-primary);
+  color: var(--bg-primary);
 }
 
 .form {
   display: flex;
-  gap: 12px;
-  padding: 8px;
-  border-radius: 16px;
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
   border: 1px solid var(--border-subtle);
-  box-shadow: var(--shadow-sm);
   transition: var(--transition-standard);
 }
 
 .form:focus-within {
   border-color: var(--accent-primary);
-  box-shadow: 0 0 0 4px var(--border-focus);
 }
 
 .input {
@@ -69,18 +63,20 @@
 }
 
 .button {
-  background: var(--accent-gradient);
-  color: white;
+  background: var(--accent-primary);
+  color: var(--bg-primary);
   border: none;
-  padding: 12px 24px;
-  border-radius: 12px;
-  font-weight: 600;
+  padding: 12px 32px;
+  font-weight: 500;
   cursor: pointer;
   transition: var(--transition-fast);
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 100px;
+  min-width: 120px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 12px;
 }
 
 .button:hover:not(:disabled) {
@@ -94,10 +90,10 @@
 }
 
 .loader {
-  width: 20px;
-  height: 20px;
-  border: 2px solid rgba(255,255,255,0.3);
-  border-top-color: white;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0,0,0,0.1);
+  border-top-color: black;
   border-radius: 50%;
   animation: rotate 1s linear infinite;
 }

@@ -40,9 +40,9 @@ async function fetchCleveland(q: string) {
       source: 'Cleveland Museum of Art',
       sourceUrl: item.url || `https://www.clevelandart.org/art/${item.accession_number}`,
       score: 50, // Baseline for metadata match
-      resolution: 1800000, // Average for Cleveland web images
-      width: 1600,
-      height: 1200,
+      resolution: (item.images?.web?.width || 0) * (item.images?.web?.height || 0) || 1800000,
+      width: item.images?.web?.width || 1600,
+      height: item.images?.web?.height || 1200,
     }));
   } catch (error) {
     console.error('Cleveland fetch error:', error);
@@ -75,9 +75,9 @@ async function fetchSerper(q: string) {
       source: item.source || 'Web Search',
       sourceUrl: item.link,
       score: Math.max(0, 100 - idx * 3), // Recalculate score based on rank
-      resolution: (item.width || 0) * (item.height || 0),
-      width: item.width || 0,
-      height: item.height || 0,
+      resolution: (item.imageWidth || 0) * (item.imageHeight || 0),
+      width: item.imageWidth || 0,
+      height: item.imageHeight || 0,
     }));
   } catch (error) {
     console.error('Serper fetch error:', error);

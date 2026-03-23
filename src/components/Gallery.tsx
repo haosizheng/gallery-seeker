@@ -5,7 +5,7 @@ import ArtworkCard from './ArtworkCard';
 import styles from './Gallery.module.css';
 
 interface Artwork {
-  id: number;
+  id: string | number;
   title: string;
   artist: string;
   imageUrl: string;
@@ -19,7 +19,12 @@ interface Artwork {
   sourceUrl: string;
 }
 
-export default function Gallery({ artworks }: { artworks: Artwork[] }) {
+interface GalleryProps {
+  artworks: Artwork[];
+  onImageClick: (url: string) => void;
+}
+
+export default function Gallery({ artworks, onImageClick }: GalleryProps) {
   if (artworks.length === 0) {
     return null;
   }
@@ -27,7 +32,11 @@ export default function Gallery({ artworks }: { artworks: Artwork[] }) {
   return (
     <div className={styles.grid}>
       {artworks.map((artwork) => (
-        <ArtworkCard key={artwork.id} artwork={artwork} />
+        <ArtworkCard 
+          key={artwork.id} 
+          artwork={artwork} 
+          onImageClick={onImageClick} 
+        />
       ))}
     </div>
   );

@@ -10,6 +10,7 @@ export default function Home() {
   const [isLoading, setIsLoading] = useState(false);
   const [hasSearched, setHasSearched] = useState(false);
   const [error, setError] = useState('');
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   const handleSearch = async (query: string, mode: 'museum' | 'web') => {
     setIsLoading(true);
@@ -24,7 +25,7 @@ export default function Home() {
         setArtworks(data.data || []);
       }
     } catch (err) {
-      setError('An unexpected error occurred. Please try again.');
+      setError('An error occurred during search.');
     } finally {
       setIsLoading(false);
     }
@@ -32,13 +33,7 @@ export default function Home() {
 
   return (
     <main className={styles.main}>
-      <header className={styles.header}>
-        <h1 className="accent-text">Gallery Seeker</h1>
-        <p className={styles.subtitle}>
-          Discover high-resolution masterpieces from the world's greatest collections.
-        </p>
-      </header>
-
+      {/* Search Section is now the primary focus at the top */}
       <div className={styles.searchSection}>
         <SearchBar onSearch={handleSearch} isLoading={isLoading} />
       </div>
@@ -48,24 +43,35 @@ export default function Home() {
         
         {hasSearched && !isLoading && artworks.length === 0 && !error && (
           <div className={styles.noResults}>
-            <p>No masterpieces found for your search. Try a different artist or keyword.</p>
+            <p>No results found for your search.</p>
           </div>
         )}
 
         {isLoading ? (
           <div className={styles.loadingGrid}>
-            {[...Array(6)].map((_, i) => (
+            {[...Array(8)].map((_, i) => (
               <div key={i} className={styles.skeletonCard}></div>
             ))}
           </div>
         ) : (
-          <Gallery artworks={artworks} />
+          <Gallery artworks={artworks} onImageClick={setSelectedImage} />
         )}
       </div>
 
+      {/* Simplified Footer */}
       <footer className={styles.footer}>
-        <p>Data provided by the <a href="https://www.artic.edu/open-access/public-api" target="_blank" rel="noopener noreferrer">Art Institute of Chicago API</a></p>
+        <p>Curated from global art collections.</p>
       </footer>
+
+      {/* Lightbox / Modal */}
+      {selectedImage && (
+        <div className={styles.modal} onClick={() => setSelectedImage(null)}>
+          <div className={styles.modalContent}>
+            <img src={selectedImage} alt="Enlarged" className={styles.fullImage} />
+            <button className={styles.closeBtn}>×</button>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
